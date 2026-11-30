@@ -183,6 +183,11 @@ header {
     justify-content: center;
     padding: 20px 0 24px;
 }
+#header-logo a {
+    display: block;
+    position: relative;
+    z-index: 3;
+}
 #header-logo img {
     display: block;
     width: 590px;
