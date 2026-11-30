@@ -845,3 +845,52 @@ footer {
     font-size: 16px;
     display: inline-block;
 }
+
+main {
+  display: block;
+}
+
+#subpage-header {
+  background-image: url("https://www.lynchdallas.com/application/themes/lynchdallas/img/bkg-pattern.jpg");
+  padding: 3em;
+}
+
+#subpage-header h1 {
+  color: white;
+  font-size: 2.5em;
+  font-weight: normal; /* Don't make the text bold */
+  line-height: 1.25em;
+  text-align: center;
+}
+
+#subpage-header p {
+  color: white;
+  margin: 1em 0; /* Add space above and below paragraph */
+  line-height: 1.25em;
+}
+
+.gallery {
+  padding: 2em 4em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center
+}
+
+.gallery-item {
+  width: 400px;
+  background-color: #ddd;
+  padding: 1em;
+  border-radius: 10px;
+}
+
+.gallery-item img {
+  border-radius: 10px 10px 0 0;
+}
+
+.gallery-item figcaption {
+  background-color: white;
+  padding: 10px;
+  line-height: 1.2em;
+  border-radius: 0 0 10px 10px;
+}
