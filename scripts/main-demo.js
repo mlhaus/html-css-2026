@@ -93,5 +93,7 @@ darkModeMediaQuery.addEventListener('change', updateFavicon);
 // Generate header and footer
 $(document).ready(() => {
 	$('#header-placeholder').load('header-demo.html');
-	$('#footer-placeholder').load('footer-demo.html');
+	$('#footer-placeholder').load('footer-demo.html', function() {
+		$('#copyright-year').text(new Date().getFullYear());
+	});
 });
