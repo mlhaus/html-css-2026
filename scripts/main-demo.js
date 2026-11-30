@@ -56,7 +56,6 @@ $(document).ready(() => {
 		});
 
 		// Toggle the mobile menu
-
 		const mobileNav = document.getElementById('mobile-nav');
 		const mainMenu = document.getElementById('main-menu');
 
@@ -79,6 +78,15 @@ $(document).ready(() => {
 				}
 			});
 		}
+
+		// Style active link
+		var currentFileArr = document.location.href.match(/[^\/]+$/);
+		var currentFile = currentFileArr != null ? currentFileArr[0] : "index-demo.html";
+		$('#main-menu a').each(function() {
+			if(currentFile.indexOf($(this).attr('href')) >= 0) {
+				$(this).closest('li').addClass('active');
+			}
+		});
 	});
 	$('#footer-placeholder').load('footer-demo.html', function() {
 		$('#copyright-year').text(new Date().getFullYear());
