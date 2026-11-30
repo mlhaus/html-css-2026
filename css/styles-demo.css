@@ -141,7 +141,7 @@ html {
 }
 
 /* Change the parent element's display to 'contents' when a child element is sticky */
-#header-grid-parent, #shortcut-links-contact {
+#header-placeholder, #header-grid-parent, #shortcut-links-contact {
     display: contents;
 }
 

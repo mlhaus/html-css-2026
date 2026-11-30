@@ -1,3 +1,5 @@
+// Toggle the mobile menu
+
 const mobileNav = document.getElementById('mobile-nav');
 const mainMenu = document.getElementById('main-menu');
 
@@ -64,6 +66,8 @@ if (mobileNav && mainMenu) {
 	
 })(jQuery); 
 
+
+
 // This code changes the favicon based on light- and dark-mode settings
 const favicon = document.getElementById('favicon');
 const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -83,3 +87,11 @@ updateFavicon(darkModeMediaQuery);
 
 // Listen for changes in color scheme preference
 darkModeMediaQuery.addEventListener('change', updateFavicon);
+
+
+
+// Generate header and footer
+$(document).ready(() => {
+	$('#header-placeholder').load('header-demo.html');
+	$('#footer-placeholder').load('footer-demo.html');
+});
