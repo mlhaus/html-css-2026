@@ -1,45 +1,3 @@
-// Toggle the mobile menu
-
-const mobileNav = document.getElementById('mobile-nav');
-const mainMenu = document.getElementById('main-menu');
-
-if (mobileNav && mainMenu) {
-	mobileNav.setAttribute('role', 'button');
-	mobileNav.setAttribute('tabindex', '0');
-	mobileNav.setAttribute('aria-controls', 'main-menu');
-	mobileNav.setAttribute('aria-expanded', 'true');
-
-	const toggleMainMenu = () => {
-		const isOpen = mainMenu.classList.toggle('is-closed') === false;
-		mobileNav.setAttribute('aria-expanded', String(isOpen));
-	};
-
-	mobileNav.addEventListener('click', toggleMainMenu);
-	mobileNav.addEventListener('keydown', (event) => {
-		if (event.key === 'Enter' || event.key === ' ') {
-			event.preventDefault();
-			toggleMainMenu();
-		}
-	});
-}
-
-
-
-//Scroll back to top
-
-(function($) { "use strict";
-
-	$(document).ready(function(){"use strict";
-		
-		
-		
-		
-	});
-	
-})(jQuery); 
-
-
-
 // This code changes the favicon based on light- and dark-mode settings
 const favicon = document.getElementById('favicon');
 const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -65,6 +23,8 @@ darkModeMediaQuery.addEventListener('change', updateFavicon);
 // Generate header and footer
 $(document).ready(() => {
 	$('#header-placeholder').load('header-demo.html', function() {
+
+		//Scroll back to top
 		var progressPath = document.querySelector('.progress-wrap path');
 		var pathLength = progressPath.getTotalLength();
 		progressPath.style.transition = progressPath.style.WebkitTransition = 'none';
@@ -93,7 +53,32 @@ $(document).ready(() => {
 			event.preventDefault();
 			jQuery('html, body').animate({scrollTop: 0}, duration);
 			return false;
-		})
+		});
+
+		// Toggle the mobile menu
+
+		const mobileNav = document.getElementById('mobile-nav');
+		const mainMenu = document.getElementById('main-menu');
+
+		if (mobileNav && mainMenu) {
+			mobileNav.setAttribute('role', 'button');
+			mobileNav.setAttribute('tabindex', '0');
+			mobileNav.setAttribute('aria-controls', 'main-menu');
+			mobileNav.setAttribute('aria-expanded', 'true');
+
+			const toggleMainMenu = () => {
+				const isOpen = mainMenu.classList.toggle('is-closed') === false;
+				mobileNav.setAttribute('aria-expanded', String(isOpen));
+			};
+
+			mobileNav.addEventListener('click', toggleMainMenu);
+			mobileNav.addEventListener('keydown', (event) => {
+				if (event.key === 'Enter' || event.key === ' ') {
+					event.preventDefault();
+					toggleMainMenu();
+				}
+			});
+		}
 	});
 	$('#footer-placeholder').load('footer-demo.html', function() {
 		$('#copyright-year').text(new Date().getFullYear());
